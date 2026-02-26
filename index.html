@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Interactive Networking Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- MediaPipe & Three.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div id="loader">
+        <div class="spinner"></div>
+        <p>3D Mo'jiza yuklanmoqda...</p>
+    </div>
+
+    <main id="hero">
+        <canvas id="three-canvas"></canvas>
+
+        <div class="ui-container">
+            <header>
+                <h1 class="glitch-text" data-text="NET-TRACK">NET-TRACK</h1>
+                <p class="subtitle">Qo'lingiz bilan 3D dunyoni boshqaring</p>
+            </header>
+
+            <div class="tracking-info">
+                <div class="status-card">
+                    <span class="pulse"></span>
+                    <span id="gesture-status">Kamerani kuting...</span>
+                </div>
+                <div class="instruction">
+                    Barmoqlaringizni ko'rsatib shaklni o'zgartiring (1-5)
+                </div>
+            </div>
+
+            <div class="video-container">
+                <video id="input-video" playsinline></video>
+                <canvas id="output-canvas"></canvas>
+            </div>
+
+            <div class="actions">
+                <a href="quiz.html" class="btn-primary">
+                    <span class="btn-text">Testni boshlash</span>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-overlay"></div>
+    </main>
+
+    <script type="module" src="js/three_scene.js"></script>
+    <script type="module" src="js/hand_tracking.js"></script>
+</body>
+
+</html>
